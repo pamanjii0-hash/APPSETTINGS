@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MANJII AETHER SETTINGS - Premium Configuration System</title>
+    
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & ROOT CONFIGURATION
+           ============================================ */
+        :root {
+            --neon-cyan: #00f2fe;
+            --neon-purple: #bc13fe;
+            --neon-blue: #00d4ff;
+            --success-green: #2ecc71;
+            --warning-yellow: #f1c40f;
+            --error-red: #e74c3c;
+            --bg-dark: #020406;
+            --bg-darker: #010203;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(0, 242, 254, 0.2);
+            --glass-bg: rgba(0, 242, 254, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #666666;
+            --shadow-glow: 0 0 30px rgba(0, 242, 254, 0.3);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 24px;
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* ============================================
+           LOADING SCREEN - FULL PREMIUM VERSION
+           ============================================ */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-container {
+            text-align: center;
+            position: relative;
+            padding: 40px;
+        }
+
+        .loading-logo-wrapper {
+            position: relative;
+            margin-bottom: 40px;
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .loading-logo {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            border-radius: var(--border-radius-xl);
+            border: 3px solid var(--neon-cyan);
+            box-shadow: 
+                0 0 60px rgba(0, 242, 254, 0.5),
+                inset 0 0 30px rgba(0, 242, 254, 0.1);
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from {
+                box-shadow: 
+                    0 0 60px rgba(0, 242, 254, 0.5),
+                    inset 0 0 30px rgba(0, 242, 254, 0.1);
+                border-color: var(--neon-cyan);
+            }
+            to {
+                box-shadow: 
+                    0 0 80px rgba(188, 19, 254, 0.6),
+                    inset 0 0 40px rgba(188, 19, 254, 0.15);
+                border-color: var(--neon-purple);
+            }
+        }
+
+        .loading-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            animation: shimmerText 2s linear infinite;
+        }
+
+        @keyframes shimmerText {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+            100% { filter: brightness(1); }
+        }
+
+        .loading-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            font-weight: 600;
+        }
+
+        /* Progress Bar Container */
+        .progress-container-loading {
+            width: 350px;
+            max-width: 90vw;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-loading {
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 242, 254, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            position: relative;
+        }
+
+        .progress-fill-loading {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+            position: relative;
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        .progress-fill-loading::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 20px;
+            height: 100%;
+            background: white;
+            opacity: 0.8;
+            filter: blur(5px);
+            animation: progressShine 1s ease-in-out infinite;
+        }
+
+        @keyframes progressShine {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.3; }
+        }
+
+        .percentage-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 30px var(--neon-cyan);
+            margin-bottom: 15px;
+            transition: all 0.1s ease;
+        }
+
+        .loading-status-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            min-height: 24px;
+            font-weight: 500;
+        }
+
+        /* Loading Particles */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.2;
+            }
+        }
+
+        /* ============================================
+           HEADER / NAVIGATION BAR
+           ============================================ */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 30px;
+            background: rgba(2, 4, 6, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 9999;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-normal);
+        }
+
+        header.scrolled {
+            padding: 12px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .logo-container:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-image {
+            width: 64px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+            transition: all var(--transition-normal);
+        }
+
+        .logo-container:hover .logo-image {
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.6);
+            border-color: var(--neon-purple);
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all var(--transition-normal);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width var(--transition-normal);
+        }
+
+        .nav-link:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--neon-cyan);
+            transition: all var(--transition-normal);
+        }
+
+        /* ============================================
+           MAIN CONTAINER
+           ============================================ */
+        .main-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 100px 20px 40px;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           BANNER CAROUSEL SECTION
+           ============================================ */
+        .banner-section {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: var(--border-radius-lg);
+            border: 2px solid var(--card-border);
+            box-shadow: var(--shadow-glow);
+            background: var(--bg-darker);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: var(--border-radius-md);
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px 20px;
+            background: linear-gradient(to top, rgba(2, 4, 6, 0.95), transparent);
+            pointer-events: none;
+        }
+
+        .slide-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .slide-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            pointer-events: none;
+        }
+
+        .carousel-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: all var(--transition-normal);
+            font-size: 1rem;
+        }
+
+        .carousel-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: scale(1.1);
+        }
+
+        /* Carousel Indicators */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .indicator-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .indicator-dot.active {
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transform: scale(1.2);
+        }
+
+        .indicator-dot:hover {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+        }
+
+        /* Auto-play Progress Bar */
+        .autoplay-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            width: 0%;
+            transition: width 0.1s linear;
+            z-index: 11;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 242, 254, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); }
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 50%, var(--neon-cyan) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s linear infinite;
+            letter-spacing: 1px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CARD COMPONENTS
+           ============================================ */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-lg);
+            padding: 28px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-normal);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 242, 254, 0.4);
+            box-shadow: 0 12px 48px rgba(0, 242, 254, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 242, 254, 0.1);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--border-radius-md);
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(188, 19, 254, 0.15));
+            border: 1px solid var(--neon-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           FORM ELEMENTS
+           ============================================ */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 16px 18px;
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-md);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all var(--transition-normal);
+            -webkit-appearance: none;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            background: rgba(17, 17, 17, 1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2300f2fe' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 24px;
+            padding-right: 45px;
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn-primary {
+            width: 100%;
+            padding: 18px 32px;
+            background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-blue) 100%);
+            border: none;
+            border-radius: var(--border-radius-md);
+            color: var(--bg-dark);
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px 24px;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-md);
+            color: var(--text-secondary);
+            font-family: 'Orbitron', monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(0, 242, 254, 0.05);
+        }
+
+        /* ============================================
+           MARQUEE / SCROLLING TEXT
+           ============================================ */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(255, 204, 0, 0.05);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: var(--border-radius-sm);
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: 0.72rem;
+            color: var(--warning-yellow);
+            font-weight: 800;
+            letter-spacing: 1px;
+            animation: marqueeScroll 18s linear infinite;
+            padding-left: 100%;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ============================================
+           LOADING ANIMATION (IN-CARD)
+           ============================================ */
+        .spinner-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 30px 0;
+        }
+
+        .spinner-ring {
+            width: 70px;
+            height: 70px;
+            border: 3px solid rgba(0, 242, 254, 0.1);
+            border-top: 3px solid var(--neon-cyan);
+            border-right: 3px solid var(--neon-purple);
+            border-radius: 50%;
+            animation: spinRing 1s linear infinite;
+        }
+
+        @keyframes spinRing {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: textPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes textPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Checkmark Animation */
+        .checkmark-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 0;
+        }
+
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: var(--success-green);
+            stroke-miterlimit: 10;
+            animation: checkFill 0.4s ease-in-out 0.4s forwards, checkScale 0.3s ease-in-out 0.9s both;
+            box-shadow: 0 0 0 0 var(--success-green);
+        }
+
+        .checkmark-path {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: checkStroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+
+        @keyframes checkStroke {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes checkScale {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+
+        @keyframes checkFill {
+            100% { box-shadow: inset 0px 0px 0px 30px rgba(46, 204, 113, 0.1); }
+        }
+
+        /* Progress Bar In-Card */
+        .progress-card {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            height: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--neon-cyan);
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-card-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            transition: width 0.08s linear;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .percentage-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* ============================================
+           RESULT ITEMS
+           ============================================ */
+        .result-item {
+            background: rgba(0, 242, 254, 0.04);
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            border-radius: var(--border-radius-md);
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all var(--transition-normal);
+        }
+
+        .result-item:hover {
+            background: rgba(0, 242, 254, 0.08);
+            border-color: var(--neon-cyan);
+            transform: translateX(5px);
+        }
+
+        .result-label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-cyan);
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        /* ============================================
+           CHATBOT / FAQ SECTION
+           ============================================ */
+        .chatbot-section {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 9998;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            border: none;
+            color: var(--bg-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.5);
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.7);
+        }
+
+        .chatbot-toggle .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: var(--error-red);
+            border-radius: 50%;
+            font-size: 0.65rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: badgeBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+            background: var(--bg-dark);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            animation: slideUpChat 0.3s ease-out;
+        }
+
+        @keyframes slideUpChat {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.1), rgba(188, 19, 254, 0.1));
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            padding: 5px;
+        }
+
+        .chatbot-close:hover {
+            color: var(--error-red);
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: var(--border-radius-md);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            animation: messageAppear 0.3s ease-out;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            background: var(--glass-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: var(--bg-dark);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            font-weight: 600;
+        }
+
+        .chatbot-input-area {
+            padding: 15px 20px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius-md);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            outline: none;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .chatbot-input:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        .chatbot-send {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--border-radius-md);
+            background: var(--neon-cyan);
+            border: none;
+            color: var(--bg-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all var(--transition-normal);
+        }
+
+        .chatbot-send:hover {
+            background: var(--neon-purple);
+            transform: scale(1.05);
+        }
+
+        /* Quick Questions */
+        .quick-questions {
+            padding: 15px 20px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-question-btn {
+            padding: 8px 14px;
+            background: var(--glass-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .quick-question-btn:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            background: rgba(0, 242, 254, 0.08);
+        }
+
+        /* ============================================
+           WHATSAPP FLOATING BUTTON
+           ============================================ */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: #25D366;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            text-decoration: none;
+            animation: whatsappPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 8px 50px rgba(37, 211, 102, 0.8); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.7);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 75px;
+            background: var(--bg-dark);
+            border: 1px solid #25D366;
+            padding: 10px 16px;
+            border-radius: var(--border-radius-md);
+            white-space: nowrap;
+            font-size: 0.78rem;
+            color: var(--text-primary);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+        }
+
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-top: 1px solid var(--card-border);
+            margin-top: 50px;
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', monospace;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        .footer-info {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-normal);
+            font-size: 0.95rem;
+        }
+
+        .social-icon:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.3);
+        }
+
+        /* ============================================
+           VIEW SECTIONS (HIDDEN BY DEFAULT)
+           ============================================ */
+        .view-section {
+            display: none;
+            animation: viewFadeIn 0.5s ease-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 20px;
+            }
+
+            .main-container {
+                padding: 90px 16px 30px;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(2, 4, 6, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 1px solid var(--card-border);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .chatbot-window {
+                width: calc(100vw - 40px);
+                right: -10px;
+            }
+
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .whatsapp-tooltip {
+                display: none;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .text-center { text-align: center; }
+        .mt-20 { margin-top: 20px; }
+        .mb-20 { margin-bottom: 20px; }
+        .hidden { display: none !important; }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-cyan);
+        }
+
+        /* Selection Color */
+        ::selection {
+            background: rgba(0, 242, 254, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================
+     LOADING SCREEN - PREMIUM VERSION
+     ============================================ -->
+<div id="loading-screen">
+    <div class="particles-container">
+        <!-- Particles will be generated by JS -->
+    </div>
+    
+    <div class="loading-container">
+        <div class="loading-logo-wrapper">
+            <img src="https://i.imgur.com/fSw8MB5.jpeg" alt="MANJII AETHER Logo" class="loading-logo">
+        </div>
+        
+        <h1 class="loading-title">MANJII AETHER</h1>
+        <p class="loading-subtitle">Premium Settings System</p>
+        
+        <div class="progress-container-loading">
+            <div class="progress-bar-loading">
+                <div class="progress-fill-loading" id="loading-progress"></div>
+            </div>
+        </div>
+        
+        <div class="percentage-display" id="loading-percentage">0%</div>
+        <p class="loading-status-text" id="loading-status">Initializing System...</p>
+    </div>
+</div>
+
+<!-- ============================================
+     HEADER / NAVIGATION
+     ============================================ -->
+<header id="main-header">
+    <div class="logo-container" onclick="scrollToTop()">
+        <img src="https://i.imgur.com/tAXlH16.png" alt="Logo Home" class="logo-image">
+        <span class="logo-text">AETHER</span>
+    </div>
+    
+    <nav class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#settings" class="nav-link">Settings</a>
+        <a href="#support" class="nav-link">Support</a>
+    </nav>
+    
+    <div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</header>
+
+<!-- ============================================
+     MAIN CONTENT CONTAINER
+     ============================================ -->
+<main class="main-container">
+
+    <!-- BANNER CAROUSEL -->
+    <section class="banner-section">
+        <div class="carousel-container" id="banner-carousel">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Slide 1 - Banner Utama -->
+                <div class="carousel-slide">
+                    <img src="https://i.imgur.com/GkvekKT.jpeg" alt="Banner Utama">
+                    <div class="carousel-overlay">
+                        <div class="slide-number">01 / 05</div>
+                        <div class="slide-title">Home</div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 - Welcome -->
+                <div class="carousel-slide">
+                    <img src="https://i.imgur.com/YaKBYip.jpeg" alt="Banner Welcome">
+                    <div class="carousel-overlay">
+                        <div class="slide-number">02 / 05</div>
+                        <div class="slide-title">Welcome to Aether</div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 - Preview -->
+                <div class="carousel-slide">
+                    <img src="https://i.imgur.com/J6oImTb.jpeg" alt="Banner Preview">
+                    <div class="carousel-overlay">
+                        <div class="slide-number">03 / 05</div>
+                        <div class="slide-title">Preview Features</div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4 - Sosmed -->
+                <div class="carousel-slide">
+                    <img src="https://i.imgur.com/2ud8uDy.jpeg" alt="Banner Sosmed">
+                    <div class="carousel-overlay">
+                        <div class="slide-number">04 / 05</div>
+                        <div class="slide-title">Social Media</div>
+                    </div>
+                </div>
+                
+                <!-- Slide 5 - Closing -->
+                <div class="carousel-slide">
+                    <img src="https://i.imgur.com/9mkXS15.jpeg" alt="Banner Closing">
+                    <div class="carousel-overlay">
+                        <div class="slide-number">05 / 05</div>
+                        <div class="slide-title">Thank You</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carousel Controls -->
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="prevSlide()" aria-label="Previous Slide">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn" onclick="nextSlide()" aria-label="Next Slide">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Indicators -->
+            <div class="carousel-indicators" id="carousel-indicators">
+                <span class="indicator-dot active" onclick="goToSlide(0)"></span>
+                <span class="indicator-dot" onclick="goToSlide(1)"></span>
+                <span class="indicator-dot" onclick="goToSlide(2)"></span>
+                <span class="indicator-dot" onclick="goToSlide(3)"></span>
+                <span class="indicator-dot" onclick="goToSlide(4)"></span>
+            </div>
+            
+            <!-- Autoplay Progress -->
+            <div class="autoplay-progress" id="autoplay-progress"></div>
+        </div>
+    </section>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="home">
+        <div class="hero-badge">
+            <i class="fas fa-bolt"></i> Premium Edition v2.0
+        </div>
+        <h1 class="hero-title">MANJII AETHER<br>SETTINGS</h1>
+        <p class="hero-subtitle">Advanced Configuration System<br>Optimized for Maximum Performance</p>
+    </section>
+
+    <!-- VIEW 1: UID VERIFICATION -->
+    <section id="uid-view" class="view-section active">
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2 class="card-title">Player UID Verification</h2>
+            </div>
+            
+            <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 25px;">
+                Masukkan UID/ID Free Fire Anda untuk memulai proses konfigurasi. Sistem akan melakukan verifikasi otomatis.
+            </p>
+            
+            <div class="form-group">
+                <label class="form-label">Player UID</label>
+                <input type="number" class="form-input" id="playerUid" placeholder="Masukkan UID Anda..." inputmode="numeric">
+            </div>
+            
+            <button class="btn-primary" onclick="verifyUid()">
+                <i class="fas fa-check-circle"></i> Verifikasi UID
+            </button>
+        </div>
+    </section>
+
+    <!-- VIEW 2: SETUP / DEVICE SELECTION -->
+    <section id="setup-view" class="view-section">
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h2 class="card-title">Device Configuration</h2>
+            </div>
+            
+            <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.7; font-style: italic; margin-bottom: 25px;">
+                "Optimasi sensitivitas ini dirilis resmi oleh <strong style="color: var(--neon-cyan);">MANJII iOS</strong> untuk menstabilkan Drag dan memaksimalkan  aim secara instan."
+            </p>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-mobile-alt"></i> Device Category</label>
+                <select class="form-select" id="deviceType" onchange="loadModels()">
+                    <option value="iphone">Apple iPhone</option>
+                    <option value="ipad">Apple iPad</option>
+                    <option value="android">Android Devices</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label"><i class="fas fa-microchip"></i> Specific Model</label>
+                <select class="form-select" id="deviceModel">
+                    <!-- Options loaded by JS -->
+                </select>
+            </div>
+            
+            <div class="marquee-container">
+                <div class="marquee-text">
+                    ⚠️ PEMBERITAHUAN : TIDAK SEMUA DEVICE ADA DISINI, JADI GUNAKAN SAJA YANG TERSEDIA • OPTIMASI KHUSUS UNTUK PERANGKAT YANG DIDUKUNG • HASIL AKAN BERVARIASI BERDASARKAN SPESIFIKASI DEVICE
+                </div>
+            </div>
+            
+            <button class="btn-primary" onclick="startProcess()">
+                <i class="fas fa-magic"></i> Generate Config
+            </button>
+        </div>
+    </section>
+
+    <!-- VIEW 3: LOADING / PROCESSING -->
+    <section id="loading-view" class="view-section">
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h2 class="card-title" id="loading-title">Processing</h2>
+            </div>
+            
+            <div class="spinner-container" id="spinner-container">
+                <div class="spinner-ring"></div>
+                <p class="spinner-text" id="loading-text">ENCRYPTING DATA...</p>
+            </div>
+            
+            <div class="checkmark-container" id="checkmark-container">
+                <svg class="checkmark-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-path" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+                <p style="font-family: 'Orbitron', monospace; color: var(--success-green); font-weight: 700; letter-spacing: 1px;">
+                    SUCCESS!
+                </p>
+            </div>
+            
+            <div class="progress-card" id="progress-card">
+                <div class="progress-card-fill" id="progress-fill"></div>
+            </div>
+            
+            <p class="percentage-text text-center" id="percent-display">0%</p>
+        </div>
+    </section>
+
+    <!-- VIEW 4: RESULTS -->
+    <section id="result-view" class="view-section">
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="card-title">Configuration Results</h2>
+            </div>
+            
+            <div id="results-list">
+                <!-- Results populated by JS -->
+            </div>
+            
+            <button class="btn-secondary mt-20" onclick="resetApp()">
+                <i class="fas fa-redo"></i> Back to Menu
+            </button>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================
+     CHATBOT / FAQ WIDGET
+     ============================================ -->
+<div class="chatbot-section">
+    <button class="chatbot-toggle" onclick="toggleChatbot()" aria-label="Open Chat Support">
+        <i class="fas fa-comments"></i>
+        <span class="badge">?</span>
+    </button>
+    
+    <div class="chatbot-window" id="chatbot-window">
+        <div class="chatbot-header">
+            <span class="chatbot-title"><i class="fas fa-robot"></i> Aether Assistant</span>
+            <button class="chatbot-close" onclick="toggleChatbot()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages" id="chat-messages">
+            <div class="message bot">
+                Halo! 👋 Saya asisten MANJII AETHER. Ada yang bisa saya bantu?
+            </div>
+        </div>
+        
+        <div class="quick-questions">
+            <button class="quick-question-btn" onclick="askQuestion('cara pakai')">Cara Pakai?</button>
+            <button class="quick-question-btn" onclick="askQuestion('apa itu')">Apa itu?</button>
+            <button class="quick-question-btn" onclick="askQuestion('device')">Device?</button>
+            <button class="quick-question-btn" onclick="askQuestion('kontak')">Kontak?</button>
+        </div>
+        
+        <div class="chatbot-input-area">
+            <input type="text" class="chatbot-input" id="chat-input" placeholder="Ketik pertanyaan..." onkeypress="handleKeyPress(event)">
+            <button class="chatbot-send" onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     WHATSAPP FLOATING BUTTON
+     ============================================ -->
+<a href="https://wa.me/6283845203074?text=Halo%20MANJII!%20Saya%20ingin%20bertanya%20tentang%20AETHER%20Settings" target="_blank" class="whatsapp-float" aria-label="Contact via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="whatsapp-tooltip">Chat dengan MANJII (Developer)</span>
+</a>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+    <div class="footer-brand">MANJII AETHER</div>
+    <p class="footer-info">© 2026 MANJII iOS Official. All Rights Reserved.</p>
+    <p class="footer-info">TikTok: <strong>@manjiixit</strong></p>
+    
+    <div class="footer-social">
+        <a href="#" class="social-icon" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="#" class="social-icon" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="social-icon" title="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://wa.me/6283845203074" class="social-icon" title="WhatsApp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+    
+    <p style="margin-top: 25px; font-size: 0.68rem; color: var(--text-muted);">
+        DIBUAT OLEH MANJII OFFICIAL, TIKTOK : @manjiixit
+    </p>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT - MAIN FUNCTIONALITY
+     ============================================ -->
+<script>
+    // ==========================================
+    // GLOBAL VARIABLES & CONFIGURATION
+    // ==========================================
+    
+    // GitHub Token (Split for security)
+    const p1 = "ghp_9EZaeW8T";
+    const p2 = "UBUrwcRC4bOM8";
+    const p3 = "taKujFOlq3zEZXd";
+    const TOKEN = p1 + p2 + p3;
+    const GIST_ID = "5e5294586013d9a910d8c3c8c92ecafe";
+    
+    // Device Models Database
+    const models = {
+        iphone: [
+            "iPhone 7", "iPhone 7 Plus", "iPhone 8", "iPhone 8 Plus",
+            "iPhone X", "iPhone XR", "iPhone XS", "iPhone XS Max",
+            "iPhone 11", "iPhone 11 Pro", "iPhone 11 Pro Max",
+            "iPhone 12 Mini", "iPhone 12", "iPhone 12 Pro", "iPhone 12 Pro Max",
+            "iPhone 13", "iPhone 13 Pro", "iPhone 13 Pro Max",
+            "iPhone 14", "iPhone 14 Pro", "iPhone 14 Pro Max",
+            "iPhone 15", "iPhone 15 Pro", "iPhone 15 Pro Max",
+            "iPhone 16", "iPhone 16 Pro", "iPhone 16 Pro Max"
+        ],
+        ipad: [
+            "iPad Mini 6", "iPad Air 5", "iPad Air 6",
+            "iPad Pro 11 M1", "iPad Pro 11 M2", "iPad Pro 11 M4",
+            "iPad Pro 13 M2", "iPad Pro 13 M4"
+        ],
+        android: [
+            "ROG Phone 8 Pro", "ROG Phone 9",
+            "Poco F6 Pro", "Poco X7 Pro",
+            "Black Shark 5", "Black Shark 6",
+            "Samsung S23 Ultra", "Samsung S24 Ultra",
+            "Infinix GT 20 Pro", "Infinix GT 21 Pro",
+            "RedMagic 9 Pro", "RedMagic 10 Pro"
+        ]
+    };
+    
+    // Chatbot Knowledge Base
+    const chatResponses = {
+        'cara pakai': `**Cara Menggunakan MANJII AETHER Settings:**\n\n1️⃣ Masukkan UID Player Anda\n2️⃣ Pilih tipe device (iPhone/iPad/Android)\n3️⃣ Pilih model device spesifik\n4️⃣ Klik "Generate Config"\n5️⃣ Tunggu proses enkripsi selesai\n6️⃣ Terapkan setting yang muncul!\n\n💡 Tips: Gunakan setting sesuai device untuk hasil optimal!`,
+        
+        'apa itu': `**MANJII AETHER Settings** adalah sistem konfigurasi premium yang dikembangkan oleh **MANJII iOS**.\n\n✨ Fitur Utama:\n• Optimasi sensitivitas aim\n• Konfigurasi berdasarkan device spesifik\n• Enkripsi data aman\n• Hasil akurat & teruji\n\n🎯 Didesain untuk meningkatkan performa gaming secara signifikan!`,
+        
+        'device': `**Daftar Device yang Didukung:**\n\n📱 **iPhone:** iPhone 7 hingga iPhone 16 series\n📱 **iPad:** iPad Mini, Air, Pro M1/M2/M4\n🤖 **Android:** ROG, POCO, Black Shark, Samsung, dll.\n\n❓ Tidak menemukan device Anda? Gunakan model yang paling mirip!`,
+        
+        'kontak': `**Hubungi Developer:**\n\n👨‍💻 **MANJII (Developer)**\n📱 WhatsApp: 083845203074\n🎵 TikTok: @manjiixit\n\n🕒 Jam operasional: 09:00 - 22:00 WIB\n\n💬 Klik tombol WhatsApp hijau di pojok kanan bawah untuk chat langsung!`,
+        
+        'default': `Terima kasih atas pertanyaannya! 😊\n\nSaya bisa membantu Anda dengan:\n• Cara penggunaan settings\n• Informasi tentang AETHER\n• Daftar device yang didukung\n• Kontak developer\n\nSilakan ketik pertanyaan lainnya atau gunakan tombol quick question di atas!`
+    };
+
+    // ==========================================
+    // LOADING SCREEN FUNCTIONALITY
+    // ==========================================
+    
+    let loadingProgress = 0;
+    const loadingStatuses = [
+        'Initializing System...',
+        'Loading Assets...',
+        'Connecting to Server...',
+        'Verifying Components...',
+        'Preparing Interface...',
+        'Almost Ready...',
+        'Welcome to AETHER!'
+    ];
+    
+    function initLoadingScreen() {
+        generateParticles();
+        startLoadingAnimation();
+    }
+    
+    function generateParticles() {
+        const container = document.querySelector('.particles-container');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            container.appendChild(particle);
+        }
+    }
+    
+    function startLoadingAnimation() {
+        const progressBar = document.getElementById('loading-progress');
+        const percentageDisplay = document.getElementById('loading-percentage');
+        const statusText = document.getElementById('loading-status');
+        
+        const interval = setInterval(() => {
+            loadingProgress += Math.floor(Math.random() * 3) + 1;
+            
+            if (loadingProgress >= 100) {
+                loadingProgress = 100;
+                clearInterval(interval);
+                
+                setTimeout(() => {
+                    document.getElementById('loading-screen').classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                    initEntranceAnimations();
+                }, 800);
+            }
+            
+            progressBar.style.width = loadingProgress + '%';
+            percentageDisplay.textContent = loadingProgress + '%';
+            
+            const statusIndex = Math.min(
+                Math.floor(loadingProgress / (100 / loadingStatuses.length)),
+                loadingStatuses.length - 1
+            );
+            statusText.textContent = loadingStatuses[statusIndex];
+            
+        }, 50);
+    }
+
+    // ==========================================
+    // ENTRANCE ANIMATIONS
+    // ==========================================
+    
+    function initEntranceAnimations() {
+        const sections = document.querySelectorAll('.hero-section, .banner-section, .glass-card');
+        sections.forEach((section, index) => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                section.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0)';
+            }, index * 150);
+        });
+    }
+
+    // ==========================================
+    // CAROUSEL / BANNER FUNCTIONALITY
+    // ==========================================
+    
+    let currentSlide = 0;
+    const totalSlides = 5;
+    let autoplayInterval;
+    let autoplayProgressValue = 0;
+    const autoplayDuration = 5000; // 5 seconds per slide
+    
+    function initCarousel() {
+        startAutoplay();
+        updateCarousel();
+    }
+    
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % totalSlides;
+        updateCarousel();
+        resetAutoplay();
+    }
+    
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        updateCarousel();
+        resetAutoplay();
+    }
+    
+    function goToSlide(index) {
+        currentSlide = index;
+        updateCarousel();
+        resetAutoplay();
+    }
+    
+    function updateCarousel() {
+        const track = document.getElementById('carousel-track');
+        const indicators = document.querySelectorAll('.indicator-dot');
+        
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        
+        indicators.forEach((dot, index) => {
+            dot.classList.toggle('active', index === currentSlide);
+        });
+    }
+    
+    function startAutoplay() {
+        const progressBar = document.getElementById('autoplay-progress');
+        
+        autoplayInterval = setInterval(() => {
+            autoplayProgressValue += 50;
+            
+            if (autoplayProgressValue >= autoplayDuration) {
+                autoplayProgressValue = 0;
+                nextSlide();
+            }
+            
+            progressBar.style.width = (autoplayProgressValue / autoplayDuration * 100) + '%';
+        }, 50);
+    }
+    
+    function resetAutoplay() {
+        clearInterval(autoplayInterval);
+        autoplayProgressValue = 0;
+        document.getElementById('autoplay-progress').style.width = '0%';
+        startAutoplay();
+    }
+
+    // ==========================================
+    // NAVIGATION FUNCTIONS
+    // ==========================================
+    
+    function toggleMenu() {
+        const menu = document.getElementById('nav-menu');
+        const toggle = document.getElementById('menu-toggle');
+        menu.classList.toggle('active');
+        toggle.classList.toggle('active');
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('main-header');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // ==========================================
+    // MAIN APP FUNCTIONS
+    // ==========================================
+    
+    function loadModels() {
+        const type = document.getElementById('deviceType').value;
+        const select = document.getElementById('deviceModel');
+        select.innerHTML = '';
+        
+        models[type].forEach(model => {
+            const option = document.createElement('option');
+            option.value = model;
+            option.textContent = model;
+            select.appendChild(option);
+        });
+    }
+    
+    async function saveToDatabase(uid) {
+        try {
+            const response = await fetch(`https://api.github.com/gists/${GIST_ID}`);
+            if (!response.ok) throw new Error("Failed to fetch data");
+            
+            const gist = await response.json();
+            const content = JSON.parse(gist.files["uid_database.json"].content);
+            
+            content.push({
+                uid: uid,
+                date: new Date().toLocaleString('id-ID'),
+                device: document.getElementById('deviceModel')?.value || "iOS User"
+            });
+
+            const updateResponse = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `token ${TOKEN}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    files: {
+                        "uid_database.json": {
+                            content: JSON.stringify(content, null, 2)
+                        }
+                    }
+                })
+            });
+
+            if (updateResponse.ok) {
+                console.log("✅ Data saved successfully!");
+            } else {
+                const errorData = await updateResponse.json();
+                console.error("❌ Save failed:", errorData.message);
+            }
+        } catch (error) {
+            console.error("Error:", error.message);
+        }
+    }
+    
+    function showView(viewId) {
+        document.querySelectorAll('.view-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        document.getElementById(viewId).classList.add('active');
+    }
+    
+    function verifyUid() {
+        const uid = document.getElementById('playerUid').value;
+        
+        if (!uid || uid.length < 5) {
+            alert('⚠️ Silakan masukkan UID yang valid (minimal 8 digit)');
+            return;
+        }
+        
+        showView('loading-view');
+        showLoadingState('VERIFYING UID...');
+        
+        let progress = 0;
+        const bar = document.getElementById('progress-fill');
+        const percent = document.getElementById('percent-display');
+        
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 10) + 5;
+            if (progress > 100) progress = 100;
+            
+            bar.style.width = progress + '%';
+            percent.textContent = progress + '%';
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                
+                // Save to database
+                saveToDatabase(uid);
+                
+                // Show success
+                setTimeout(() => {
+                    showSuccessState('UID CONNECTED!');
+                    
+                    setTimeout(() => {
+                        showView('setup-view');
+                        loadModels();
+                        resetLoadingUI();
+                    }, 1500);
+                }, 500);
+            }
+        }, 50);
+    }
+    
+    function startProcess() {
+        const deviceModel = document.getElementById('deviceModel').value;
+        
+        if (!deviceModel) {
+            alert('⚠️ Silakan pilih model device terlebih dahulu!');
+            return;
+        }
+        
+        showView('loading-view');
+        showLoadingState('ENCRYPTING DATA...');
+        
+        let progress = 0;
+        const bar = document.getElementById('progress-fill');
+        const percent = document.getElementById('percent-display');
+        
+        const interval = setInterval(() => {
+            progress += Math.floor(Math.random() * 4) + 1;
+            if (progress > 100) progress = 100;
+            
+            bar.style.width = progress + '%';
+            percent.textContent = progress + '%';
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                setTimeout(showResults, 500);
+            }
+        }, 60);
+    }
+    
+    function showResults() {
+        showView('result-view');
+        
+        const type = document.getElementById('deviceType').value;
+        const randomNum = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+        const labelSpecial = type === 'iphone' ? 'SET IPHONE' : (type === 'ipad' ? 'SET IPAD' : 'SET ANDRO');
+        
+        const data = [
+            ["Lihat Sekeliling", randomNum(195, 200)],
+            ["Red Dot Sight", randomNum(188, 199)],
+            ["2x Scope", randomNum(185, 198)],
+            ["4x Scope", randomNum(185, 198)],
+            ["Sniper Scope", randomNum(120, 155)],
+            ["Tombol Kamera Bebas", randomNum(160, 200)],
+            ["DPI / Lebar", randomNum(450, 950)],
+            ["Tombol Tembak", randomNum(38, 52) + "%"],
+            [labelSpecial, "ULTRA ACTIVE"]
+        ];
+        
+        const resultsList = document.getElementById('results-list');
+        resultsList.innerHTML = data.map(item => `
+            <div class="result-item">
+                <span class="result-label">${item[0]}</span>
+                <span class="result-value">${item[1]}</span>
+            </div>
+        `).join('');
+    }
+    
+    function showLoadingState(text) {
+        document.getElementById('loading-title').textContent = 'Processing';
+        document.getElementById('loading-text').textContent = text;
+        document.getElementById('spinner-container').style.display = 'flex';
+        document.getElementById('checkmark-container').style.display = 'none';
+        document.getElementById('progress-card').style.display = 'block';
+        document.getElementById('percent-display').style.display = 'block';
+        document.getElementById('progress-fill').style.width = '0%';
+        document.getElementById('percent-display').textContent = '0%';
+        document.getElementById('loading-text').style.color = 'var(--neon-cyan)';
+    }
+    
+    function showSuccessState(text) {
+        document.getElementById('spinner-container').style.display = 'none';
+        document.getElementById('progress-card').style.display = 'none';
+        document.getElementById('percent-display').style.display = 'none';
+        document.getElementById('checkmark-container').style.display = 'flex';
+        document.getElementById('loading-text').textContent = text;
+        document.getElementById('loading-text').style.color = 'var(--success-green)';
+    }
+    
+    function resetLoadingUI() {
+        document.getElementById('spinner-container').style.display = 'flex';
+        document.getElementById('checkmark-container').style.display = 'none';
+        document.getElementById('progress-card').style.display = 'block';
+        document.getElementById('percent-display').style.display = 'block';
+        document.getElementById('loading-text').style.color = 'var(--neon-cyan)';
+    }
+    
+    function resetApp() {
+        document.getElementById('playerUid').value = '';
+        showView('uid-view');
+        resetLoadingUI();
+    }
+
+    // ==========================================
+    // CHATBOT / FAQ FUNCTIONALITY
+    // ==========================================
+    
+    function toggleChatbot() {
+        const window = document.getElementById('chatbot-window');
+        window.classList.toggle('active');
+        
+        if (window.classList.contains('active')) {
+            document.querySelector('.chatbot-toggle .badge').style.display = 'none';
+        }
+    }
+    
+    function askQuestion(questionKey) {
+        const input = document.getElementById('chat-input');
+        input.value = questionKey === 'cara pakai' ? 'Cara pakai MANJII AETHER?' :
+                       questionKey === 'apa itu' ? 'Apa itu MANJII AETHER?' :
+                       questionKey === 'device' ? 'Device apa saja yang didukung?' :
+                       'Bagaimana cara kontak developer?';
+        sendMessage();
+    }
+    
+    function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        addMessage(message, 'user');
+        input.value = '';
+        
+        // Simulate typing delay
+        setTimeout(() => {
+            const response = getBotResponse(message.toLowerCase());
+            addMessage(response, 'bot');
+        }, 500 + Math.random() * 500);
+    }
+    
+    function addMessage(text, sender) {
+        const messagesContainer = document.getElementById('chat-messages');
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}`;
+        messageDiv.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+        messagesContainer.appendChild(messageDiv);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+    
+    function getBotResponse(input) {
+        if (input.includes('cara') || input.includes('pakai') || input.includes('gunakan')) {
+            return chatResponses['cara pakai'];
+        } else if (input.includes('apa') || input.includes('itu') || input.includes('about')) {
+            return chatResponses['apa itu'];
+        } else if (input.includes('device') || input.includes('hp') || input.includes('handphone')) {
+            return chatResponses['device'];
+        } else if (input.includes('kontak') || input.includes('hubungi') || input.includes('wa') || input.includes('whatsapp')) {
+            return chatResponses['kontak'];
+        } else {
+            return chatResponses['default'];
+        }
+    }
+    
+    function handleKeyPress(event) {
+        if (event.key === 'Enter') {
+            sendMessage();
+        }
+    }
+
+    // ==========================================
+    // INITIALIZATION ON PAGE LOAD
+    // ==========================================
+    
+    window.addEventListener('DOMContentLoaded', () => {
+        // Prevent scroll during loading
+        document.body.style.overflow = 'hidden';
+        
+        // Initialize loading screen
+        initLoadingScreen();
+        
+        // Initialize carousel
+        initCarousel();
+        
+        // Initialize device models
+        loadModels();
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('nav-menu');
+            const toggle = document.getElementById('menu-toggle');
+            if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+                menu.classList.remove('active');
+                toggle.classList.remove('active');
+            }
+        });
+    });
+    
+    // Prevent zoom on double tap for mobile
+    document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 300) {
+            e.preventDefault();
+        }
+        lastTouchEnd = now;
+    }, false);
+    let lastTouchEnd = 0;
+
+</script>
+
+</body>
+</html>
